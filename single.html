@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <title>TIME</title>
+        <style>
+        body {
+        margin:0;
+        height: 100dvh;
+        overflow:hidden;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        background:black;
+        font-family: monospace;
+        }
+        html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        overflow: hidden;
+        touch-action: none; /* prevents touch scrolling */
+        }
+        /* 🎥 VHS DISTORTION */
+        body::before {
+        content:"";
+        position:absolute;
+        width:100%;
+        height:100%;
+        background: repeating-linear-gradient(
+        0deg,
+        rgba(255,0,0,0.05),
+        rgba(0,0,0,0.05) 2px
+        );
+        animation: vhs 0.2s infinite;
+        mix-blend-mode: overlay;
+        }
+        @keyframes vhs {
+        0% { transform: translate(0,0); }
+        20% { transform: translate(-1px,1px); }
+        40% { transform: translate(1px,-1px); }
+        60% { transform: translate(-2px,1px); }
+        80% { transform: translate(1px,2px); }
+        100% { transform: translate(0,0); }
+        }
+        /* ⚡ FLASH */
+        .flash {
+        position:absolute;
+        width:100%;
+        height:100%;
+        background:white;
+        opacity:0;
+        animation: flash 4s infinite;
+        }
+        @keyframes flash {
+        0%, 90%, 100% { opacity:0; }
+        92% { opacity:0.8; }
+        94% { opacity:0; }
+        }
+        /* 🌫 FOG */
+        .fog {
+        position:absolute;
+        width:200%;
+        height:200%;
+        background:url("https://i.imgur.com/3ZQ3Z3Z.png");
+        opacity:0.08;
+        animation: fogMove 30s linear infinite;
+        }
+        @keyframes fogMove {
+        from { transform:translate(0,0); }
+        to { transform:translate(-300px,-200px); }
+        }
+        /* ☠ HORROR TEXT BACKGROUND */
+        .horror-text {
+        position: absolute;
+        width: 200%;
+        top: 50%;
+        left: -50%;
+        transform: rotate(-15deg);
+        font-size: 40px;
+        color: rgba(255, 0, 0, 0.08);
+        letter-spacing: 10px;
+        white-space: nowrap;
+        animation: scrollText 12s linear infinite;
+        pointer-events: none;
+        }
+        @keyframes scrollText {
+        from { transform: translateX(0) rotate(-15deg); }
+        to { transform: translateX(-50%) rotate(-15deg); }
+        }
+        /* ☠ TITLE */
+        .title {
+        position:absolute;
+        top:5%;
+        font-size:38px;
+        color:#ff1a1a;
+        letter-spacing:10px;
+        text-shadow:0 0 20px red, 0 0 60px black;
+        animation: glitch 0.8s infinite;
+        }
+        @keyframes glitch {
+        0% { transform:translate(0); }
+        20% { transform:translate(-2px,2px); }
+        40% { transform:translate(2px,-2px); }
+        60% { transform:translate(-1px,1px); }
+        80% { transform:translate(1px,-1px); }
+        100% { transform:translate(0); }
+        }
+        /* CLOCK (ENHANCED HORROR ANALOG) */
+        .clock {
+        width:380px;
+        height:380px;
+        border-radius:50%;
+        background:radial-gradient(circle,#200000,#000);
+        border:2px solid red;
+        box-shadow:0 0 120px darkred, 0 0 40px red inset;
+        position:relative;
+        animation:pulse 2s infinite;
+        filter: contrast(1.4) saturate(1.6);
+        }
+        @keyframes pulse {
+        0%,100% { box-shadow:0 0 40px red; }
+        50% { box-shadow:0 0 140px darkred; }
+        }
+        /* NUMBERS */
+        .number {
+        position:absolute;
+        width:100%;
+        height:100%;
+        text-align:center;
+        transform:rotate(var(--r));
+        color:rgba(255,100,100,0.9);
+        }
+        .number span {
+        position:absolute;
+        left:50%;
+        transform:translateX(-50%);
+        top:10px;
+        }
+        /* HANDS */
+        .hand {
+        position:absolute;
+        bottom:50%;
+        left:50%;
+        transform-origin:bottom;
+        transform:translateX(-50%);
+        box-shadow:0 0 20px red;
+        }
+        .hour { width:6px; height:90px; background:red; }
+        .minute { width:4px; height:120px; background:darkred; }
+        .second { width:2px; height:145px; background:white; }
+        /* 👁 EYE */
+        .eye {
+        position:absolute;
+        width:22px;
+        height:22px;
+        background:white;
+        border-radius:50%;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%);
+        box-shadow:0 0 60px red, 0 0 120px darkred;
+        animation:eye 0.8s infinite;
+        }
+        @keyframes eye {
+        0%,100% { transform:translate(-50%,-50%) scale(1); }
+        50% { transform:translate(-50%,-50%) scale(2.5); }
+        }
+        /* 🩸 TEXT */
+        .blood {
+        position:absolute;
+        bottom:8%;
+        font-size:22px;
+        color:red;
+        text-shadow:0 0 20px darkred;
+        animation: bloodWrite 3s infinite;
+        }
+        @keyframes bloodWrite {
+        0% { letter-spacing:20px; opacity:0; }
+        50% { letter-spacing:5px; opacity:1; }
+        100% { letter-spacing:20px; opacity:0; }
+        }
+        /* 📱 MOBILE */
+        @media (max-width: 768px) {
+        .clock {
+        width: 260px;
+        height: 260px;
+        }
+        .title {
+        font-size: 14px;
+        }
+        .number span { font-size:20px; }
+        .hand.hour { height:25%; }
+        .hand.minute { height:32%; }
+        .hand.second { height:38%; }
+        .eye { width:20px; height:20px; }
+        }
+        /* TABLET */
+        @media (max-width: 900px) and (min-width: 768px){
+        .title {
+        font-size:18px;
+        letter-spacing:3px;
+        }
+        .number span { font-size:24px; }
+        .hand.hour { height:28%; }
+        .hand.minute { height:35%; }
+        .hand.second { height:42%; }
+        .eye {
+        width:22px;
+        height:22px;
+        }
+        }
+        </style>
+    </head>
+    <body>
+        <div class="flash"></div>
+        <div class="fog"></div>
+        <div class="horror-text"></div>
+        
+        <div class="title">☠ ANGEL OF DEATH ☠</div>
+        <!-- ONLY ANALOG CLOCK -->
+        <div class="clock">
+            <div class="number" style="--r:0deg"><span>12</span></div>
+            <div class="number" style="--r:30deg"><span>1</span></div>
+            <div class="number" style="--r:60deg"><span>2</span></div>
+            <div class="number" style="--r:90deg"><span>3</span></div>
+            <div class="number" style="--r:120deg"><span>4</span></div>
+            <div class="number" style="--r:150deg"><span>5</span></div>
+            <div class="number" style="--r:180deg"><span>6</span></div>
+            <div class="number" style="--r:210deg"><span>7</span></div>
+            <div class="number" style="--r:240deg"><span>8</span></div>
+            <div class="number" style="--r:270deg"><span>9</span></div>
+            <div class="number" style="--r:300deg"><span>10</span></div>
+            <div class="number" style="--r:330deg"><span>11</span></div>
+            <div class="hand hour" id="hour"></div>
+            <div class="hand minute" id="minute"></div>
+            <div class="hand second" id="second"></div>
+            <div class="eye"></div>
+        </div>
+        <div class="blood">YOU ARE NEXT</div>
+        <script>
+        function updateClock(){
+        const now=new Date();
+        const s=now.getSeconds();
+        const m=now.getMinutes();
+        const h=now.getHours();
+        document.getElementById("second").style.transform=
+        `translateX(-50%) rotate(${s*6}deg)`;
+        document.getElementById("minute").style.transform=
+        `translateX(-50%) rotate(${m*6+s*0.1}deg)`;
+        document.getElementById("hour").style.transform=
+        `translateX(-50%) rotate(${(h%12)*30+m*0.5}deg)`;
+        }
+        setInterval(updateClock,1000);
+        updateClock();
+        /* VIBRATION JUMPSCARE */
+        setInterval(()=>{
+        if(navigator.vibrate){
+        navigator.vibrate([200,100,200]);
+        }
+        },8000);
+        </script>
+    </body>
+</html>
